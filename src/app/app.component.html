@@ -1,0 +1,33 @@
+<div class="container">
+  <header>
+    <h1>{{ 'APP.TITLE' | translate }}</h1>
+    <div class="language-selector">
+      <label>{{ 'APP.LANGUAGE' | translate }}:</label>
+      <select [(ngModel)]="currentLang" (change)="changeLanguage(currentLang)">
+        <option *ngFor="let lang of languages" [value]="lang.code">{{ lang.name }}</option>
+      </select>
+    </div>
+  </header>
+  
+  <div class="nav-tabs">
+    <button 
+      [class.active]="currentSection === 'todos'"
+      (click)="switchSection('todos')"
+      class="nav-btn"
+    >
+      📋 {{ 'NAV.TODO' | translate }}
+    </button>
+    <button 
+      [class.active]="currentSection === 'users'"
+      (click)="switchSection('users')"
+      class="nav-btn"
+    >
+      👥 {{ 'NAV.USERS' | translate }}
+    </button>
+  </div>
+
+  <div class="content-section">
+    <app-todo-list *ngIf="currentSection === 'todos'"></app-todo-list>
+    <app-user-list *ngIf="currentSection === 'users'"></app-user-list>
+  </div>
+</div>

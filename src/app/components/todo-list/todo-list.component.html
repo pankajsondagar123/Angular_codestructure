@@ -1,0 +1,58 @@
+<div class="todo-container">
+  <div class="stats-section">
+    <div class="stat-card">
+      <span class="stat-label">{{ 'TODO.STATS.PENDING' | translate }}</span>
+      <span class="stat-value">{{ pendingCount }}</span>
+    </div>
+    <div class="stat-card completed">
+      <span class="stat-label">{{ 'TODO.STATS.COMPLETED' | translate }}</span>
+      <span class="stat-value">{{ completedCount }}</span>
+    </div>
+  </div>
+
+  <div class="add-todo-section">
+    <h3>{{ 'TODO.NEW_TODO' | translate }}</h3>
+    <div class="form-group">
+      <input
+        type="text"
+        [(ngModel)]="newTodoTitle"
+        [placeholder]="'TODO.TITLE_LABEL' | translate"
+        class="input-field"
+      />
+    </div>
+    <div class="form-group">
+      <textarea
+        [(ngModel)]="newTodoDescription"
+        [placeholder]="'TODO.DESCRIPTION_LABEL' | translate"
+        class="input-field"
+        rows="3"
+      ></textarea>
+    </div>
+    <button (click)="addTodo()" class="btn-primary">{{ 'TODO.ADD_TODO' | translate }}</button>
+  </div>
+
+  <div class="todo-list-section">
+    <h3>{{ 'TODO.TITLE' | translate }}</h3>
+    <div *ngIf="(todos$ | async) as todos">
+      <div *ngIf="todos.length === 0" class="empty-message">
+        No todos yet. Add one to get started!
+      </div>
+      <div *ngFor="let todo of todos" [class.completed]="todo.completed" class="todo-item">
+        <div class="todo-checkbox">
+          <input
+            type="checkbox"
+            [checked]="todo.completed"
+            (change)="toggleTodo(todo.id)"
+            class="checkbox"
+          />
+        </div>
+        <div class="todo-content">
+          <h4 [class.completed-text]="todo.completed">{{ todo.title }}</h4>
+          <p *ngIf="todo.description" class="description">{{ todo.description }}</p>
+          <small class="meta-info">Created: {{ todo.createdDate | date: 'short' }}</small>
+        </div>
+        <button (click)="deleteTodo(todo.id)" class="btn-delete">{{ 'TODO.DELETE' | translate }}</button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,191 @@
+<div class="user-container">
+  <div class="user-header">
+    <h2>{{ 'USER.TITLE' | translate }}</h2>
+    <div class="header-actions">
+      <button (click)="toggleColumnSettings()" class="btn-secondary">
+        ⚙️ Column Settings
+      </button>
+      <button (click)="toggleAddForm()" [class.btn-close]="showAddForm" class="btn-primary">
+        {{ showAddForm ? ('USER.CANCEL' | translate) : ('USER.ADD_USER' | translate) }}
+      </button>
+      <button (click)="exportToJSON()" class="btn-secondary">
+        {{ 'USER.EXPORT_JSON' | translate }}
+      </button>
+    </div>
+  </div>
+
+  <div class="stats-section">
+    <div class="stat-card">
+      <span class="stat-label">{{ 'USER.STATS.TOTAL' | translate }}</span>
+      <span class="stat-value">{{ totalUsers }}</span>
+    </div>
+    <div class="stat-card active">
+      <span class="stat-label">{{ 'USER.STATS.ACTIVE' | translate }}</span>
+      <span class="stat-value">{{ activeUsers }}</span>
+    </div>
+    <div class="stat-card inactive">
+      <span class="stat-label">{{ 'USER.STATS.INACTIVE' | translate }}</span>
+      <span class="stat-value">{{ totalUsers - activeUsers }}</span>
+    </div>
+  </div>
+
+  <div *ngIf="showAddForm" class="add-user-form">
+    <h3>{{ editingUserId ? ('USER.EDIT_USER' | translate) : ('USER.ADD_USER' | translate) }}</h3>
+    
+    <div class="form-group">
+      <label for="name">{{ 'USER.NAME' | translate }} *</label>
+      <input
+        id="name"
+        type="text"
+        [(ngModel)]="formData.name"
+        [placeholder]="'USER.NAME' | translate"
+        class="input-field"
+      />
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="email">{{ 'USER.EMAIL' | translate }} *</label>
+        <input
+          id="email"
+          type="email"
+          [(ngModel)]="formData.email"
+          [placeholder]="'USER.EMAIL' | translate"
+          class="input-field"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="phone">{{ 'USER.PHONE' | translate }} *</label>
+        <input
+          id="phone"
+          type="tel"
+          [(ngModel)]="formData.phone"
+          [placeholder]="'USER.PHONE' | translate"
+          class="input-field"
+        />
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="userType">{{ 'USER.USER_TYPE' | translate }} *</label>
+        <select [(ngModel)]="formData.userType" id="userType" class="input-field">
+          <option value="admin">{{ 'USER.TYPES.ADMIN' | translate }}</option>
+          <option value="user">{{ 'USER.TYPES.USER' | translate }}</option>
+          <option value="guest">{{ 'USER.TYPES.GUEST' | translate }}</option>
+        </select>
+      </div>
+
+      <div class="form-group checkbox-group">
+        <label>
+          <input
+            type="checkbox"
+            [(ngModel)]="formData.isActive"
+            class="checkbox"
+          />
+          <span>{{ 'USER.ACTIVE' | translate }}</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button (click)="saveUser()" [disabled]="!isFormValid()" class="btn-save">
+        {{ 'USER.SAVE' | translate }}
+      </button>
+      <button (click)="cancelEdit()" class="btn-cancel">{{ 'USER.CANCEL' | translate }}</button>
+    </div>
+  </div>
+
+  <div class="filter-section">
+    <label for="typeFilter">{{ 'USER.USER_TYPE' | translate }}:</label>
+    <select [(ngModel)]="selectedUserType" id="typeFilter" class="filter-select">
+      <option value="all">{{ 'USER.FILTER_ALL' | translate }}</option>
+      <option *ngFor="let type of userTypes" [value]="type">
+        {{ 'USER.TYPES.' + type.toUpperCase() | translate }}
+      </option>
+    </select>
+  </div>
+
+  <!-- Column Settings Panel -->
+  <div *ngIf="showColumnSettings" class="column-settings-panel">
+    <h3>⚙️ Column Settings</h3>
+    <div class="column-settings-grid">
+      <div *ngFor="let column of columns" class="column-setting-item">
+        <div class="column-header">
+          <label class="checkbox-label">
+            <input 
+              type="checkbox" 
+              [checked]="column.visible" 
+              (change)="toggleColumnVisibility(column.key)"
+              class="checkbox"
+            />
+            <span>{{ column.label | translate }}</span>
+          </label>
+        </div>
+        <div class="column-width-control">
+          <label>Width: {{ column.width }}px</label>
+          <input 
+            type="range" 
+            [value]="column.width" 
+            (input)="updateColumnWidth(column.key, $any($event.target).value)"
+            min="80" 
+            max="300" 
+            class="width-slider"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="users-table-section">
+    <div *ngIf="(users$ | async) as users">
+      <div *ngIf="getFilteredUsers(users).length === 0" class="empty-message">
+        <p>No users found.</p>
+      </div>
+
+      <table *ngIf="getFilteredUsers(users).length > 0" class="users-table">
+        <thead>
+          <tr>
+            <th *ngIf="isColumnVisible('name')" [style.width.px]="getColumnWidth('name')">{{ 'USER.NAME' | translate }}</th>
+            <th *ngIf="isColumnVisible('email')" [style.width.px]="getColumnWidth('email')">{{ 'USER.EMAIL' | translate }}</th>
+            <th *ngIf="isColumnVisible('phone')" [style.width.px]="getColumnWidth('phone')">{{ 'USER.PHONE' | translate }}</th>
+            <th *ngIf="isColumnVisible('userType')" [style.width.px]="getColumnWidth('userType')">{{ 'USER.USER_TYPE' | translate }}</th>
+            <th *ngIf="isColumnVisible('status')" [style.width.px]="getColumnWidth('status')">{{ 'USER.STATUS' | translate }}</th>
+            <th *ngIf="isColumnVisible('created')" [style.width.px]="getColumnWidth('created')">Created</th>
+            <th *ngIf="isColumnVisible('actions')" [style.width.px]="getColumnWidth('actions')">{{ 'USER.ACTIONS' | translate }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let user of getFilteredUsers(users)" [class.inactive-row]="!user.isActive">
+            <td *ngIf="isColumnVisible('name')"><strong>{{ user.name }}</strong></td>
+            <td *ngIf="isColumnVisible('email')">{{ user.email }}</td>
+            <td *ngIf="isColumnVisible('phone')">{{ user.phone }}</td>
+            <td *ngIf="isColumnVisible('userType')">
+              <span [class]="'badge ' + getUserTypeBadgeClass(user.userType)">
+                {{ 'USER.TYPES.' + user.userType.toUpperCase() | translate }}
+              </span>
+            </td>
+            <td *ngIf="isColumnVisible('status')">
+              <button
+                (click)="toggleUserStatus(user.id)"
+                [class]="'status-btn ' + getStatusClass(user.isActive)"
+              >
+                {{ user.isActive ? ('USER.ACTIVE' | translate) : ('USER.INACTIVE' | translate) }}
+              </button>
+            </td>
+            <td *ngIf="isColumnVisible('created')">{{ user.createdDate | date: 'MMM dd, yyyy' }}</td>
+            <td *ngIf="isColumnVisible('actions')" class="actions-cell">
+              <button (click)="startEdit(user)" class="btn-edit" [title]="'USER.EDIT' | translate">
+                {{ 'USER.EDIT' | translate }}
+              </button>
+              <button (click)="deleteUser(user.id)" class="btn-delete" [title]="'USER.DELETE' | translate">
+                {{ 'USER.DELETE' | translate }}
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

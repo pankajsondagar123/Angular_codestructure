@@ -1,0 +1,57 @@
+{
+  "APP": {
+    "TITLE": "Angular MVVM Projekt",
+    "LANGUAGE": "Sprache"
+  },
+  "NAV": {
+    "TODO": "Aufgabenliste",
+    "USERS": "Benutzerverwaltung"
+  },
+  "TODO": {
+    "TITLE": "Aufgabenliste",
+    "ADD_TODO": "Aufgabe hinzufügen",
+    "NEW_TODO": "Neue Aufgabe",
+    "TITLE_LABEL": "Titel",
+    "DESCRIPTION_LABEL": "Beschreibung",
+    "SAVE": "Speichern",
+    "CANCEL": "Abbrechen",
+    "MARK_COMPLETE": "Als erledigt markieren",
+    "MARK_INCOMPLETE": "Als unerledigt markieren",
+    "DELETE": "Löschen",
+    "STATS": {
+      "TOTAL": "Gesamt",
+      "COMPLETED": "Erledigt",
+      "PENDING": "Ausstehend"
+    }
+  },
+  "USER": {
+    "TITLE": "Benutzerverwaltung",
+    "ADD_USER": "Benutzer hinzufügen",
+    "EDIT_USER": "Benutzer bearbeiten",
+    "NAME": "Name",
+    "EMAIL": "E-Mail",
+    "PHONE": "Telefon",
+    "USER_TYPE": "Benutzertyp",
+    "STATUS": "Status",
+    "ACTIVE": "Aktiv",
+    "INACTIVE": "Inaktiv",
+    "ACTIONS": "Aktionen",
+    "SAVE": "Speichern",
+    "CANCEL": "Abbrechen",
+    "EDIT": "Bearbeiten",
+    "DELETE": "Löschen",
+    "EXPORT_JSON": "JSON exportieren",
+    "FILTER_ALL": "Alle Benutzer",
+    "DELETE_CONFIRM": "Möchten Sie diesen Benutzer wirklich löschen?",
+    "TYPES": {
+      "ADMIN": "Administrator",
+      "USER": "Benutzer",
+      "GUEST": "Gast"
+    },
+    "STATS": {
+      "TOTAL": "Benutzer gesamt",
+      "ACTIVE": "Aktive Benutzer",
+      "INACTIVE": "Inaktive Benutzer"
+    }
+  }
+}

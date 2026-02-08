@@ -1,0 +1,57 @@
+{
+  "APP": {
+    "TITLE": "Angular MVVM Project",
+    "LANGUAGE": "Language"
+  },
+  "NAV": {
+    "TODO": "Todo List",
+    "USERS": "User Management"
+  },
+  "TODO": {
+    "TITLE": "Todo List",
+    "ADD_TODO": "Add Todo",
+    "NEW_TODO": "New Todo",
+    "TITLE_LABEL": "Title",
+    "DESCRIPTION_LABEL": "Description",
+    "SAVE": "Save",
+    "CANCEL": "Cancel",
+    "MARK_COMPLETE": "Mark Complete",
+    "MARK_INCOMPLETE": "Mark Incomplete",
+    "DELETE": "Delete",
+    "STATS": {
+      "TOTAL": "Total",
+      "COMPLETED": "Completed",
+      "PENDING": "Pending"
+    }
+  },
+  "USER": {
+    "TITLE": "User Management",
+    "ADD_USER": "Add User",
+    "EDIT_USER": "Edit User",
+    "NAME": "Name",
+    "EMAIL": "Email",
+    "PHONE": "Phone",
+    "USER_TYPE": "User Type",
+    "STATUS": "Status",
+    "ACTIVE": "Active",
+    "INACTIVE": "Inactive",
+    "ACTIONS": "Actions",
+    "SAVE": "Save",
+    "CANCEL": "Cancel",
+    "EDIT": "Edit",
+    "DELETE": "Delete",
+    "EXPORT_JSON": "Export JSON",
+    "FILTER_ALL": "All Users",
+    "DELETE_CONFIRM": "Are you sure you want to delete this user?",
+    "TYPES": {
+      "ADMIN": "Admin",
+      "USER": "User",
+      "GUEST": "Guest"
+    },
+    "STATS": {
+      "TOTAL": "Total Users",
+      "ACTIVE": "Active Users",
+      "INACTIVE": "Inactive Users"
+    }
+  }
+}
